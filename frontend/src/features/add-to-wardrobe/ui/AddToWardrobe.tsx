@@ -18,7 +18,7 @@ export function AddToWardrobe({ productId }: { productId: string }) {
       {mutation.isSuccess ? (
         <p
           role="status"
-          className="flex min-h-12 items-center justify-center gap-2 border border-line text-sm"
+          className="flex min-h-12 items-center justify-center gap-2 rounded-full border border-line text-sm"
         >
           <Shirt size={17} /> В вашем гардеробе ·
           <Link to="/account/wardrobe" className="underline underline-offset-4">

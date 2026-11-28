@@ -85,13 +85,18 @@ export function WardrobeItemDialog({ item, categories, onClose }: Props) {
         aria-modal="true"
         aria-labelledby="wardrobe-dialog-title"
         onClick={(event) => event.stopPropagation()}
-        className="max-h-[92vh] w-full max-w-xl overflow-y-auto bg-white p-6 shadow-panel sm:p-8"
+        className="max-h-[92vh] w-full max-w-xl animate-pop overflow-y-auto rounded-3xl bg-white p-6 shadow-panel sm:p-8"
       >
         <div className="flex items-start justify-between gap-4">
           <h2 id="wardrobe-dialog-title" className="font-display text-3xl tracking-tight">
             {item ? 'Редактировать вещь' : 'Новая вещь'}
           </h2>
-          <button type="button" aria-label="Закрыть" onClick={onClose} className="p-1 hover:bg-mist">
+          <button
+            type="button"
+            aria-label="Закрыть"
+            onClick={onClose}
+            className="rounded-full p-1 transition-colors hover:bg-mist"
+          >
             <X size={20} />
           </button>
         </div>
@@ -145,7 +150,7 @@ export function WardrobeItemDialog({ item, categories, onClose }: Props) {
           <div className="sm:col-span-2">
             {photoUrl && (
               <div className="mb-4 flex items-center gap-4">
-                <img src={photoUrl} alt={item?.name} className="h-24 w-20 bg-mist object-cover" />
+                <img src={photoUrl} alt={item?.name} className="h-24 w-20 rounded-xl bg-mist object-cover" />
                 <button
                   type="button"
                   disabled={busy}

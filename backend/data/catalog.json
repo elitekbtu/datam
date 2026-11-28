@@ -10,7 +10,8 @@
     {"slug": "outerwear", "name": "Верхняя одежда", "parent": "clothing"},
     {"slug": "sneakers", "name": "Кроссовки", "parent": "shoes"},
     {"slug": "boots", "name": "Ботинки", "parent": "shoes"},
-    {"slug": "bags", "name": "Сумки", "parent": "accessories"}
+    {"slug": "bags", "name": "Сумки", "parent": "accessories"},
+    {"slug": "shirts", "name": "Рубашки", "parent": "clothing"}
   ],
   "products": [
     {
@@ -27,6 +28,32 @@
       "sizes": ["S", "M", "L"]
     },
     {
+      "slug": "camel-oversized-trench",
+      "name": "Тренч оверсайз цвета кэмел",
+      "sku": "DT-CT-011",
+      "price": "129900",
+      "description": "Объёмный тренч карамельного оттенка с широкими лацканами и поясом.",
+      "category": "outerwear",
+      "audience": "women",
+      "formality": "smart_casual",
+      "color": "camel",
+      "images": ["camel-coat"],
+      "sizes": ["XS", "S", "M", "L"]
+    },
+    {
+      "slug": "beige-trench-coat",
+      "name": "Классический тренч",
+      "sku": "DT-CT-012",
+      "price": "119900",
+      "description": "Двубортный тренч из плотного хлопка с поясом — на межсезонье и для города.",
+      "category": "outerwear",
+      "audience": "women",
+      "formality": "smart_casual",
+      "color": "beige",
+      "images": ["beige-trench"],
+      "sizes": ["XS", "S", "M", "L"]
+    },
+    {
       "slug": "ivory-ribbed-knit",
       "name": "Джемпер с высоким воротом",
       "sku": "DT-KN-002",
@@ -40,6 +67,32 @@
       "sizes": ["S", "M", "L"]
     },
     {
+      "slug": "olive-utility-jacket",
+      "name": "Куртка в стиле милитари",
+      "sku": "DT-CT-013",
+      "price": "74900",
+      "description": "Лёгкая куртка оливкового цвета с накладными карманами.",
+      "category": "outerwear",
+      "audience": "men",
+      "formality": "casual",
+      "color": "olive",
+      "images": ["olive-jacket"],
+      "sizes": ["M", "L", "XL"]
+    },
+    {
+      "slug": "blue-denim-jacket",
+      "name": "Джинсовая куртка",
+      "sku": "DT-CT-014",
+      "price": "45900",
+      "description": "Классическая джинсовая куртка средней стирки свободного кроя.",
+      "category": "outerwear",
+      "audience": "unisex",
+      "formality": "casual",
+      "color": "blue",
+      "images": ["denim-jacket"],
+      "sizes": ["S", "M", "L", "XL"]
+    },
+    {
       "slug": "black-wool-coat",
       "name": "Пальто из шерсти",
       "sku": "DT-CT-003",
@@ -50,6 +103,32 @@
       "formality": "formal",
       "color": "black",
       "images": ["coat"],
+      "sizes": ["M", "L", "XL"]
+    },
+    {
+      "slug": "white-cotton-shirt",
+      "name": "Белая рубашка",
+      "sku": "DT-SR-015",
+      "price": "32900",
+      "description": "Классическая рубашка из хлопкового поплина с острым воротником.",
+      "category": "shirts",
+      "audience": "men",
+      "formality": "formal",
+      "color": "white",
+      "images": ["white-linen-shirt"],
+      "sizes": ["M", "L", "XL"]
+    },
+    {
+      "slug": "blue-oxford-shirt",
+      "name": "Рубашка оксфорд",
+      "sku": "DT-SR-016",
+      "price": "29900",
+      "description": "Голубая рубашка из хлопка оксфорд с воротником на пуговицах.",
+      "category": "shirts",
+      "audience": "men",
+      "formality": "smart_casual",
+      "color": "light blue",
+      "images": ["blue-oxford-shirt"],
       "sizes": ["M", "L", "XL"]
     },
     {
@@ -66,6 +145,32 @@
       "sizes": ["M", "L", "XL"]
     },
     {
+      "slug": "red-satin-dress",
+      "name": "Красное платье",
+      "sku": "DT-DR-017",
+      "price": "69900",
+      "description": "Струящееся платье насыщенного красного цвета для вечерних выходов.",
+      "category": "dresses",
+      "audience": "women",
+      "formality": "formal",
+      "color": "red",
+      "images": ["red-dress"],
+      "sizes": ["XS", "S", "M", "L"]
+    },
+    {
+      "slug": "floral-summer-dress",
+      "name": "Платье с цветочным принтом",
+      "sku": "DT-DR-018",
+      "price": "39900",
+      "description": "Лёгкое летнее платье из вискозы с цветочным принтом.",
+      "category": "dresses",
+      "audience": "women",
+      "formality": "casual",
+      "color": "floral",
+      "images": ["floral-dress"],
+      "sizes": ["XS", "S", "M", "L"]
+    },
+    {
       "slug": "ivory-leather-sneakers",
       "name": "Кожаные кроссовки",
       "sku": "DT-SH-005",
@@ -77,6 +182,32 @@
       "color": "ivory",
       "images": ["sneakers"],
       "sizes": ["38", "39", "40", "41", "42", "43"]
+    },
+    {
+      "slug": "blue-straight-jeans",
+      "name": "Прямые джинсы",
+      "sku": "DT-TR-019",
+      "price": "36900",
+      "description": "Джинсы прямого кроя с высокой посадкой из плотного денима.",
+      "category": "trousers",
+      "audience": "women",
+      "formality": "casual",
+      "color": "blue",
+      "images": ["jeans"],
+      "sizes": ["24", "26", "28", "30"]
+    },
+    {
+      "slug": "beige-chino-trousers",
+      "name": "Чиносы песочного цвета",
+      "sku": "DT-TR-020",
+      "price": "34900",
+      "description": "Хлопковые чиносы песочного оттенка, универсальные на каждый день.",
+      "category": "trousers",
+      "audience": "men",
+      "formality": "smart_casual",
+      "color": "beige",
+      "images": ["beige-chinos"],
+      "sizes": ["M", "L", "XL"]
     },
     {
       "slug": "structured-leather-bag",
@@ -92,6 +223,32 @@
       "sizes": []
     },
     {
+      "slug": "cream-cable-cardigan",
+      "name": "Кардиган с косами",
+      "sku": "DT-KN-021",
+      "price": "54900",
+      "description": "Уютный кардиган молочного цвета с объёмной вязкой косами.",
+      "category": "knitwear",
+      "audience": "women",
+      "formality": "casual",
+      "color": "cream",
+      "images": ["cream-cardigan"],
+      "sizes": ["XS", "S", "M", "L"]
+    },
+    {
+      "slug": "green-wool-sweater",
+      "name": "Зелёный шерстяной свитер",
+      "sku": "DT-KN-022",
+      "price": "47900",
+      "description": "Тёплый свитер из шерсти глубокого зелёного оттенка.",
+      "category": "knitwear",
+      "audience": "men",
+      "formality": "casual",
+      "color": "green",
+      "images": ["green-sweater"],
+      "sizes": ["M", "L", "XL"]
+    },
+    {
       "slug": "ivory-tailored-blazer",
       "name": "Пиджак прямого кроя",
       "sku": "DT-BL-007",
@@ -103,6 +260,32 @@
       "color": "ivory",
       "images": ["ivory-blazer"],
       "sizes": ["S", "M", "L"]
+    },
+    {
+      "slug": "pink-soft-sweater",
+      "name": "Розовый джемпер",
+      "sku": "DT-KN-023",
+      "price": "42900",
+      "description": "Мягкий джемпер пастельно-розового цвета свободного силуэта.",
+      "category": "knitwear",
+      "audience": "women",
+      "formality": "casual",
+      "color": "pink",
+      "images": ["pink-sweater"],
+      "sizes": ["XS", "S", "M", "L"]
+    },
+    {
+      "slug": "navy-suit-blazer",
+      "name": "Тёмно-синий пиджак",
+      "sku": "DT-BL-024",
+      "price": "99900",
+      "description": "Однобортный пиджак тёмно-синего цвета из костюмной шерсти.",
+      "category": "blazers",
+      "audience": "men",
+      "formality": "formal",
+      "color": "navy",
+      "images": ["navy-suit"],
+      "sizes": ["48", "50", "52", "54"]
     },
     {
       "slug": "black-midi-dress",
@@ -118,6 +301,32 @@
       "sizes": ["S", "M", "L"]
     },
     {
+      "slug": "white-knit-sneakers",
+      "name": "Белые вязаные кроссовки",
+      "sku": "DT-SH-025",
+      "price": "52900",
+      "description": "Лёгкие кроссовки с бесшовным вязаным верхом и мягкой подошвой.",
+      "category": "sneakers",
+      "audience": "unisex",
+      "formality": "casual",
+      "color": "white",
+      "images": ["white-sneakers"],
+      "sizes": ["37", "38", "39", "40", "41", "42", "43", "44"]
+    },
+    {
+      "slug": "brown-chelsea-boots",
+      "name": "Челси из замши",
+      "sku": "DT-SH-026",
+      "price": "84900",
+      "description": "Коричневые ботинки челси с эластичными вставками.",
+      "category": "boots",
+      "audience": "men",
+      "formality": "smart_casual",
+      "color": "brown",
+      "images": ["chelsea-boots"],
+      "sizes": ["40", "41", "42", "43", "44"]
+    },
+    {
       "slug": "charcoal-tailored-trousers",
       "name": "Брюки со стрелками",
       "sku": "DT-TR-009",
@@ -129,6 +338,32 @@
       "color": "charcoal",
       "images": ["trousers"],
       "sizes": ["M", "L", "XL"]
+    },
+    {
+      "slug": "tan-leather-tote",
+      "name": "Кожаная сумка-тоут",
+      "sku": "DT-BG-027",
+      "price": "89900",
+      "description": "Вместительная сумка-тоут из кожи коньячного оттенка.",
+      "category": "bags",
+      "audience": "women",
+      "formality": "smart_casual",
+      "color": "tan",
+      "images": ["tan-tote"],
+      "sizes": []
+    },
+    {
+      "slug": "canvas-backpack",
+      "name": "Холщовый рюкзак",
+      "sku": "DT-BG-028",
+      "price": "39900",
+      "description": "Рюкзак из плотного канваса с кожаными ремнями — для города и поездок.",
+      "category": "bags",
+      "audience": "unisex",
+      "formality": "casual",
+      "color": "sand",
+      "images": ["backpack"],
+      "sizes": []
     },
     {
       "slug": "black-leather-ankle-boots",

@@ -9,9 +9,9 @@ export function AuthPage() {
       <div className="flex items-center justify-center px-5 py-14 sm:px-10">
         <AuthForm key={mode} mode={mode} />
       </div>
-      <div className="relative hidden min-h-[620px] overflow-hidden bg-mist lg:block">
+      <div className="relative hidden min-h-[620px] overflow-hidden rounded-3xl bg-mist lg:block">
         <img
-          src="/images/blazer.webp"
+          src="/images/beige-trench.webp"
           alt="Новая коллекция DATAM"
           className="h-full w-full object-cover object-center"
         />

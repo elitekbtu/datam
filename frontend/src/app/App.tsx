@@ -60,11 +60,12 @@ function ScrollToTop() {
 }
 
 function Shell() {
+  const { pathname } = useLocation()
   return (
     <>
       <ScrollToTop />
       <SiteHeader />
-      <main className="min-h-[60vh]">
+      <main key={pathname} className="min-h-[60vh] animate-page">
         <Outlet />
       </main>
       <SiteFooter />

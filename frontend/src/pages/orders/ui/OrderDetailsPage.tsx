@@ -27,7 +27,7 @@ export function OrderDetailsPage({ confirmed = false }: { confirmed?: boolean })
         <div className="divide-y divide-line border-t border-line">
           {order.items.map((item) => (
             <div key={item.id} className="flex gap-4 py-5">
-              <div className="h-28 w-[90px] shrink-0 bg-mist">
+              <div className="h-28 w-[90px] shrink-0 overflow-hidden rounded-xl bg-mist">
                 {item.image_url && (
                   <img src={item.image_url} alt={item.name} className="h-full w-full object-cover" />
                 )}
@@ -45,7 +45,7 @@ export function OrderDetailsPage({ confirmed = false }: { confirmed?: boolean })
             </div>
           ))}
         </div>
-        <aside className="h-fit bg-mist p-6">
+        <aside className="h-fit rounded-2xl bg-mist p-6">
           <h2 className="font-display text-2xl">Детали заказа</h2>
           <p className="mt-5 text-xs text-muted">Получатель</p>
           <p className="mt-1 text-sm">

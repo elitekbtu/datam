@@ -30,7 +30,7 @@ export function ProductPage() {
         <div className="grid grid-cols-2 gap-2 self-start">
           {images.length ? (
             images.map((image) => (
-              <div key={image.id} className="aspect-[4/5] overflow-hidden bg-mist">
+              <div key={image.id} className="aspect-[4/5] overflow-hidden rounded-2xl bg-mist">
                 <img
                   src={image.url}
                   alt={image.alt_text || product.name}
@@ -39,7 +39,7 @@ export function ProductPage() {
               </div>
             ))
           ) : (
-            <div className="col-span-2 flex aspect-square items-center justify-center bg-mist text-sm text-muted">
+            <div className="col-span-2 flex aspect-square items-center justify-center rounded-2xl bg-mist text-sm text-muted">
               Фото скоро появится
             </div>
           )}

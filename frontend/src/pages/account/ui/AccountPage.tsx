@@ -180,7 +180,7 @@ export function AccountPage() {
               <Link
                 key={order.id}
                 to={`/account/orders/${order.id}`}
-                className="grid gap-2 py-4 text-xs hover:bg-mist sm:grid-cols-[1fr_1fr_1fr_auto]"
+                className="grid gap-2 rounded-xl py-4 text-xs transition-colors hover:bg-mist sm:px-3 sm:grid-cols-[1fr_1fr_1fr_auto]"
               >
                 <span>№ {order.id.slice(0, 8).toUpperCase()}</span>
                 <span className="text-muted">{date(order.created_at)}</span>
@@ -212,7 +212,7 @@ export function AccountPage() {
             role="dialog"
             aria-modal="true"
             aria-labelledby="delete-title"
-            className="w-full max-w-md bg-white p-8 shadow-panel"
+            className="w-full max-w-md animate-pop rounded-3xl bg-white p-8 shadow-panel"
           >
             <h2 id="delete-title" className="font-display text-3xl">
               Отключить аккаунт?

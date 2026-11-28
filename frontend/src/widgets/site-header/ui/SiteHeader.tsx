@@ -114,8 +114,12 @@ export function SiteHeader() {
         </div>
       </div>
       {mobileOpen && (
-        <div className="border-t border-line bg-white p-5 lg:hidden">
-          <form onSubmit={submit} role="search" className="mb-5 flex items-center bg-mist px-4 py-3">
+        <div className="animate-fade-down border-t border-line bg-white p-5 lg:hidden">
+          <form
+            onSubmit={submit}
+            role="search"
+            className="mb-5 flex items-center rounded-full bg-mist px-4 py-3"
+          >
             <Search size={17} />
             <input
               className="w-full bg-transparent pl-3 text-sm outline-none"

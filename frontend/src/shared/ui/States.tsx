@@ -38,7 +38,7 @@ export function EmptyState({
       <p className="text-sm leading-6 text-muted">{body}</p>
       <Link
         to="/catalog"
-        className="inline-flex min-h-12 items-center bg-ink px-7 text-sm text-white shadow-sm transition hover:-translate-y-0.5 hover:shadow-tactile"
+        className="inline-flex min-h-12 items-center rounded-full bg-ink px-7 text-sm text-white shadow-sm transition hover:-translate-y-0.5 hover:shadow-tactile"
       >
         {action} →
       </Link>

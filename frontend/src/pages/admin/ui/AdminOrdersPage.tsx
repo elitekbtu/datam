@@ -13,7 +13,7 @@ function OrderRow({ order }: { order: AdminOrder }) {
   return (
     <Link
       to={`/admin/orders/${order.id}`}
-      className="flex flex-wrap items-center gap-4 py-5 transition-colors hover:bg-mist sm:px-3"
+      className="flex flex-wrap items-center gap-4 rounded-xl py-5 transition-colors hover:bg-mist sm:px-3"
     >
       <div className="min-w-[190px] flex-1">
         <p className="text-sm font-medium">Заказ № {order.id.slice(0, 8).toUpperCase()}</p>

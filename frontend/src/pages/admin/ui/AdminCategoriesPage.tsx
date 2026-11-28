@@ -42,7 +42,7 @@ function CategoryForm({ category, all, onDone }: CategoryFormProps) {
 
   return (
     <form
-      className="mb-8 border border-line bg-mist p-5 sm:p-7"
+      className="mb-8 rounded-2xl border border-line bg-mist p-5 sm:p-7"
       onSubmit={(event) => {
         event.preventDefault()
         save.mutate(categoryValues(event.currentTarget))

@@ -73,7 +73,7 @@ export function AdminOverviewPage() {
           <Link
             key={to}
             to={to}
-            className="group flex items-center gap-4 py-6 transition-colors hover:bg-mist sm:gap-6 sm:px-4"
+            className="group flex items-center gap-4 rounded-xl py-6 transition-colors hover:bg-mist sm:gap-6 sm:px-4"
           >
             <Icon size={22} strokeWidth={1.5} className="shrink-0" />
             <div className="min-w-0 flex-1">

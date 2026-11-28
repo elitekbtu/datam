@@ -72,7 +72,7 @@ export function StylistPanel() {
         onClick={(event) => {
           if (event.target === event.currentTarget) close()
         }}
-        className={`stylist-panel fixed inset-y-0 left-auto right-0 m-0 h-dvh max-h-none w-full max-w-full border-0 bg-white p-0 text-ink shadow-panel transition-[max-width] duration-200 backdrop:bg-black/20 sm:max-w-[540px] ${
+        className={`stylist-panel fixed inset-y-0 left-auto right-0 m-0 h-dvh max-h-none w-full max-w-full border-0 bg-white p-0 text-ink shadow-panel transition-[max-width] duration-300 backdrop:bg-black/20 sm:rounded-l-3xl sm:max-w-[540px] ${
           wide ? 'lg:max-w-[880px]' : 'lg:max-w-[600px]'
         }`}
       >
@@ -138,7 +138,7 @@ export function StylistPanel() {
               <Link
                 to={loginUrl}
                 onClick={close}
-                className="mt-8 flex min-h-12 items-center justify-center bg-ink px-6 text-sm text-white"
+                className="mt-8 flex min-h-12 items-center justify-center rounded-full bg-ink px-6 text-sm text-white"
               >
                 Войти и начать
               </Link>

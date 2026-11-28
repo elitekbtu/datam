@@ -154,7 +154,7 @@ export function CheckoutPage() {
                   name="note"
                   rows={4}
                   maxLength={1000}
-                  className="w-full resize-y border border-line p-4 text-sm outline-none focus:border-ink"
+                  className="w-full resize-y rounded-xl border border-line p-4 text-sm outline-none focus:border-ink"
                   placeholder="Необязательно"
                 />
               </label>
@@ -162,7 +162,7 @@ export function CheckoutPage() {
           </section>
           <section className="mt-9 border-t border-line pt-8">
             <h2 className="mb-5 text-xl font-medium">3. Способ оплаты</h2>
-            <div className="flex items-center gap-3 border border-line p-4 text-sm">
+            <div className="flex items-center gap-3 rounded-xl border border-line p-4 text-sm">
               <span className="h-4 w-4 rounded-full border-[5px] border-ink" />
               При получении
             </div>
@@ -173,7 +173,7 @@ export function CheckoutPage() {
             </p>
           )}
         </form>
-        <aside className="h-fit bg-mist p-6 sm:p-8 lg:sticky lg:top-24">
+        <aside className="h-fit rounded-3xl bg-mist p-6 sm:p-8 lg:sticky lg:top-24">
           <h2 className="font-display text-2xl">Ваш заказ</h2>
           <div className="mt-6 space-y-4">
             {cart.data.items.map((item) => (

@@ -229,7 +229,7 @@ export function StylistChat({ open, onNavigate }: { open: boolean; onNavigate: (
                 step="1"
                 value={budget}
                 onChange={(event) => setBudget(event.target.value)}
-                className="h-10 w-full border border-line px-3 outline-none focus:border-ink"
+                className="h-10 w-full rounded-xl border border-line px-3 outline-none focus:border-ink"
               />
             </label>
             <label>
@@ -238,7 +238,7 @@ export function StylistChat({ open, onNavigate }: { open: boolean; onNavigate: (
                 aria-label="Для кого"
                 value={audience}
                 onChange={(event) => setAudience(event.target.value as OutfitAudience | '')}
-                className="h-10 w-full border border-line bg-white px-3"
+                className="h-10 w-full rounded-xl border border-line bg-white px-3"
               >
                 <option value="">Для всех</option>
                 <option value="women">Женское</option>

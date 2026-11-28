@@ -24,7 +24,7 @@ export function FavoriteButton({ productId, className = '' }: { productId: strin
       aria-label={active ? 'Убрать из избранного' : 'Добавить в избранное'}
       aria-pressed={active}
       title={mutation.error instanceof Error ? mutation.error.message : undefined}
-      className={`flex h-9 w-9 items-center justify-center bg-white/95 text-ink shadow-sm transition-[transform,box-shadow] hover:-translate-y-0.5 hover:shadow-tactile focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink ${className}`}
+      className={`flex h-9 w-9 items-center justify-center rounded-full bg-white/95 text-ink shadow-sm transition-[transform,box-shadow] hover:-translate-y-0.5 hover:shadow-tactile focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink ${className}`}
     >
       <Heart size={19} strokeWidth={1.65} fill={active ? 'currentColor' : 'none'} />
     </button>

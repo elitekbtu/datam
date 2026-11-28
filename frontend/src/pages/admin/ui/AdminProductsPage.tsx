@@ -17,7 +17,7 @@ function ProductRow({ product, deleting, onDelete }: ProductRowProps) {
     <tr>
       <td className="py-3 pr-3">
         <Link to={`/admin/products/${product.id}`} className="flex items-center gap-3 hover:underline">
-          <div className="h-12 w-10 shrink-0 bg-mist">
+          <div className="h-12 w-10 shrink-0 rounded-lg bg-mist">
             {image && <img src={image.url} alt="" className="h-full w-full object-cover" />}
           </div>
           <span>
@@ -78,7 +78,7 @@ export function AdminProductsPage() {
   const addButton = (
     <Link
       to="/admin/products/new"
-      className="inline-flex min-h-11 items-center gap-2 bg-ink px-5 text-sm text-white"
+      className="inline-flex min-h-11 items-center gap-2 rounded-full bg-ink px-5 text-sm text-white"
     >
       <Plus size={17} />
       Добавить товар

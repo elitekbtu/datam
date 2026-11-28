@@ -150,7 +150,7 @@ export function WardrobePage() {
             </button>
           </p>
         ) : (
-          <div className="border border-dashed border-line px-6 py-14 text-center">
+          <div className="rounded-2xl border border-dashed border-line px-6 py-14 text-center">
             <h3 className="font-display text-3xl">Гардероб пока пуст</h3>
             <p className="mx-auto mt-3 max-w-md text-sm leading-6 text-muted">
               Добавьте вещи, которые у вас уже есть, или отметьте купленное на странице товара в{' '}

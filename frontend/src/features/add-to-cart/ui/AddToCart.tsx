@@ -44,7 +44,7 @@ export function AddToCart({ product }: { product: Product }) {
                   setMessage('')
                 }}
                 aria-pressed={selected?.id === variant.id}
-                className={`min-h-11 min-w-14 border px-3 text-sm transition-colors ${selected?.id === variant.id ? 'border-ink bg-ink text-white' : 'border-line hover:border-ink'} disabled:cursor-not-allowed disabled:opacity-35`}
+                className={`min-h-11 min-w-14 rounded-xl border px-3 text-sm transition-colors ${selected?.id === variant.id ? 'border-ink bg-ink text-white' : 'border-line hover:border-ink'} disabled:cursor-not-allowed disabled:opacity-35`}
               >
                 {variant.options.size ?? variant.name}
               </button>

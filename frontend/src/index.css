@@ -39,7 +39,7 @@ img {
 }
 
 .stylist-panel[open] {
-  animation: stylist-enter 0.22s ease-out;
+  animation: stylist-enter 0.45s cubic-bezier(0.22, 1, 0.36, 1);
 }
 @keyframes stylist-enter {
   from {
@@ -61,7 +61,7 @@ img {
     @apply font-display font-normal text-[36px] leading-[1.04] tracking-[-.045em] sm:text-[45px];
   }
   .field {
-    @apply h-12 w-full border border-line bg-white px-4 text-sm outline-none transition-colors focus:border-ink;
+    @apply h-12 w-full rounded-xl border border-line bg-white px-4 text-sm outline-none transition-[border-color,box-shadow] focus:border-ink focus:shadow-[0_0_0_4px_rgba(17,17,17,.06)];
   }
   .field-label {
     @apply mb-2 block text-xs font-medium text-ink;

@@ -46,7 +46,7 @@ function UserForm({ user, onDone }: { user?: User; onDone: () => void }) {
   }
 
   return (
-    <form onSubmit={submit} className="mb-8 border border-line bg-mist p-5 sm:p-7">
+    <form onSubmit={submit} className="mb-8 rounded-2xl border border-line bg-mist p-5 sm:p-7">
       <h3 className="font-display text-2xl">{user ? 'Изменить пользователя' : 'Новый пользователь'}</h3>
       <div className="mt-5 grid gap-4 sm:grid-cols-2">
         <Field label="Email *">

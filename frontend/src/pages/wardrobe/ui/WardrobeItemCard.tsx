@@ -12,9 +12,9 @@ export function WardrobeItemCard({ item, categoryName, onOpen }: Props) {
     <button
       type="button"
       onClick={onOpen}
-      className="group text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+      className="group rounded-2xl text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
     >
-      <div className="aspect-[4/5] overflow-hidden bg-mist">
+      <div className="aspect-[4/5] overflow-hidden rounded-2xl bg-mist">
         {item.image_url ? (
           <img
             src={item.image_url}

@@ -31,7 +31,7 @@ export function OrdersPage() {
               <Link
                 key={order.id}
                 to={`/account/orders/${order.id}`}
-                className="flex flex-wrap items-center justify-between gap-4 py-5 hover:bg-mist"
+                className="flex flex-wrap items-center justify-between gap-4 rounded-xl py-5 transition-colors hover:bg-mist sm:px-3"
               >
                 <div>
                   <p className="text-sm font-medium">Заказ № {order.id.slice(0, 8).toUpperCase()}</p>

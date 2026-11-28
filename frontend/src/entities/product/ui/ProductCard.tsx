@@ -7,7 +7,7 @@ export function ProductCard({ product, favorite }: { product: Product; favorite?
   const image = product.images.find((item) => item.is_primary) ?? product.images[0]
   return (
     <article className="group min-w-0">
-      <div className="relative overflow-hidden bg-mist">
+      <div className="relative overflow-hidden rounded-2xl bg-mist">
         <Link
           to={`/products/${product.slug}`}
           aria-label={product.name}
@@ -18,7 +18,7 @@ export function ProductCard({ product, favorite }: { product: Product; favorite?
               src={image.url}
               alt={image.alt_text || product.name}
               loading="lazy"
-              className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.025]"
+              className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]"
             />
           ) : (
             <div className="flex h-full items-center justify-center text-xs text-muted">

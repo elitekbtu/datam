@@ -87,7 +87,7 @@ export function GalleryEditor({ product, onChanged }: { product: Product; onChan
       <h3 className="font-display text-3xl tracking-tight">Фотографии</h3>
       <div className="mt-5 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
         {images.map((image, index) => (
-          <div key={image.id} className="border border-line">
+          <div key={image.id} className="overflow-hidden rounded-2xl border border-line">
             <img
               src={image.url}
               alt={image.alt_text || product.name}

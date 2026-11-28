@@ -19,7 +19,7 @@ function CartRow({ item }: { item: CartItem }) {
   })
   return (
     <div className="grid grid-cols-[96px_minmax(0,1fr)] gap-4 border-t border-line py-6 sm:grid-cols-[120px_minmax(0,1fr)_auto] sm:gap-6">
-      <Link to={`/products/${item.slug}`} className="aspect-[4/5] overflow-hidden bg-mist">
+      <Link to={`/products/${item.slug}`} className="aspect-[4/5] overflow-hidden rounded-xl bg-mist">
         {item.image_url && (
           <img src={item.image_url} alt={item.name} className="h-full w-full object-cover" />
         )}
@@ -35,7 +35,7 @@ function CartRow({ item }: { item: CartItem }) {
           </p>
         ))}
         <div className="mt-4 flex items-center gap-3">
-          <div className="flex h-9 items-center border border-line">
+          <div className="flex h-9 items-center overflow-hidden rounded-full border border-line">
             <button
               type="button"
               aria-label="Уменьшить количество"
@@ -119,7 +119,7 @@ export function CartPage() {
                 <ArrowLeft size={16} /> Продолжить покупки
               </Link>
             </div>
-            <aside className="h-fit bg-mist p-6 sm:p-8 lg:sticky lg:top-24">
+            <aside className="h-fit rounded-3xl bg-mist p-6 sm:p-8 lg:sticky lg:top-24">
               <h2 className="font-display text-2xl">Ваш заказ</h2>
               <div className="mt-7 flex justify-between border-b border-[#dedee0] pb-5 text-sm text-muted">
                 <span>Товары ({data.count})</span>
@@ -133,7 +133,7 @@ export function CartPage() {
               <Link
                 to="/checkout"
                 aria-disabled={data.items.some((item) => !item.available)}
-                className={`flex min-h-12 items-center justify-center gap-2 bg-ink px-5 text-sm text-white shadow-sm transition hover:-translate-y-0.5 hover:shadow-tactile ${data.items.some((item) => !item.available) ? 'pointer-events-none opacity-50' : ''}`}
+                className={`flex min-h-12 items-center justify-center gap-2 rounded-full bg-ink px-5 text-sm text-white shadow-sm transition hover:-translate-y-0.5 hover:shadow-tactile ${data.items.some((item) => !item.available) ? 'pointer-events-none opacity-50' : ''}`}
               >
                 Оформить заказ <ArrowRight size={16} />
               </Link>

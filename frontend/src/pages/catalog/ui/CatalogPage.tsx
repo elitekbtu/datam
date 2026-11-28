@@ -27,7 +27,7 @@ function catalogTitle(params: URLSearchParams, category: Category | undefined): 
 
 function CollectionBanner({ audience }: { audience: 'women' | 'men' }) {
   return (
-    <section className="mb-9 grid overflow-hidden bg-[#f2f2f2] sm:h-[270px] sm:grid-cols-[1fr_43%]">
+    <section className="mb-9 grid overflow-hidden rounded-3xl bg-[#f2f2f2] sm:h-[270px] sm:grid-cols-[1fr_43%]">
       <div className="flex flex-col justify-center px-8 py-10 sm:px-12">
         <p className="text-[10px] uppercase tracking-[.25em] text-muted">Коллекция DATAM</p>
         <h2 className="mt-4 font-display text-[34px] font-normal leading-none tracking-[-.04em] sm:text-[43px]">
@@ -62,7 +62,7 @@ function PageNav({ page, lastPage, onPage }: PageNavProps) {
           type="button"
           aria-current={number === page ? 'page' : undefined}
           onClick={() => onPage(number)}
-          className={`h-10 w-10 text-xs ${number === page ? 'bg-ink text-white' : 'border border-line hover:border-ink'}`}
+          className={`h-10 w-10 rounded-full text-xs transition-colors ${number === page ? 'bg-ink text-white' : 'border border-line hover:border-ink'}`}
         >
           {number}
         </button>
@@ -155,10 +155,10 @@ export function CatalogPage() {
             </p>
             <div className="flex items-center gap-3">
               <details className="relative lg:hidden">
-                <summary className="cursor-pointer list-none border border-line px-3 py-2 text-xs">
+                <summary className="cursor-pointer list-none rounded-full border border-line px-4 py-2 text-xs">
                   Фильтры
                 </summary>
-                <div className="absolute right-0 top-11 z-20 w-[min(90vw,320px)] border border-line bg-white p-5 shadow-panel">
+                <div className="absolute right-0 top-11 z-20 w-[min(90vw,320px)] animate-pop rounded-2xl border border-line bg-white p-5 shadow-panel">
                   <CatalogFilters categories={categories} params={params} setParams={setParams} />
                 </div>
               </details>
@@ -167,7 +167,7 @@ export function CatalogPage() {
               </label>
               <select
                 id="catalog-sort"
-                className="border border-line bg-white px-3 py-2 text-xs outline-none"
+                className="rounded-full border border-line bg-white px-4 py-2 text-xs outline-none"
                 value={params.get('sort') ?? 'newest'}
                 onChange={(event) => update('sort', event.target.value)}
               >

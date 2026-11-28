@@ -63,11 +63,17 @@ export function AccountLayout() {
           >
             <Shirt size={18} /> Мой гардероб
           </NavLink>
-          <Link to="/favorites" className="flex shrink-0 items-center gap-3 px-4 py-3 text-sm hover:bg-mist">
+          <Link
+            to="/favorites"
+            className="flex shrink-0 items-center gap-3 rounded-xl px-4 py-3 text-sm transition-colors hover:bg-mist"
+          >
             <Heart size={18} /> Избранное
           </Link>
           {user.role === 'admin' && (
-            <Link to="/admin" className="flex shrink-0 items-center gap-3 px-4 py-3 text-sm hover:bg-mist">
+            <Link
+              to="/admin"
+              className="flex shrink-0 items-center gap-3 rounded-xl px-4 py-3 text-sm transition-colors hover:bg-mist"
+            >
               <LayoutDashboard size={18} /> Управление
             </Link>
           )}
@@ -75,7 +81,7 @@ export function AccountLayout() {
             type="button"
             onClick={() => logout.mutate()}
             disabled={logout.isPending}
-            className="flex shrink-0 items-center gap-3 px-4 py-3 text-left text-sm hover:bg-mist"
+            className="flex shrink-0 items-center gap-3 rounded-xl px-4 py-3 text-left text-sm transition-colors hover:bg-mist"
           >
             <LogOut size={18} /> Выйти
           </button>

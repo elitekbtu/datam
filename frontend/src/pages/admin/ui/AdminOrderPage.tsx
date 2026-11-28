@@ -46,7 +46,7 @@ function OrderItems({ order }: { order: AdminOrder }) {
           const options = Object.values(product.options)
           return (
             <div key={product.id} className="flex gap-4 py-5">
-              <div className="h-24 w-20 shrink-0 bg-mist">
+              <div className="h-24 w-20 shrink-0 rounded-xl bg-mist">
                 {product.image_url && (
                   <img src={product.image_url} alt="" className="h-full w-full object-cover" />
                 )}
@@ -257,7 +257,7 @@ export function AdminOrderPage() {
 
       <div className="mt-8 grid gap-10 xl:grid-cols-[minmax(0,1fr)_300px]">
         <OrderItems order={item} />
-        <aside className="h-fit bg-mist p-6">
+        <aside className="h-fit rounded-2xl bg-mist p-6">
           <div className="flex items-center justify-between gap-3">
             <h3 className="font-display text-2xl">Доставка</h3>
             {!editingDelivery && canEditDelivery(item.status) && (

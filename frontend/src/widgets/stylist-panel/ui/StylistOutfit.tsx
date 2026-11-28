@@ -29,7 +29,7 @@ function OutfitProduct({ item, onNavigate }: { item: OutfitItem; onNavigate: () 
           onClick={onNavigate}
           tabIndex={-1}
           aria-hidden="true"
-          className="h-28 w-20 shrink-0 overflow-hidden bg-mist"
+          className="h-28 w-20 shrink-0 overflow-hidden rounded-xl bg-mist"
         >
           {image && <img src={image.url} alt="" loading="lazy" className="h-full w-full object-cover" />}
         </Link>
@@ -56,7 +56,7 @@ function OutfitProduct({ item, onNavigate }: { item: OutfitItem; onNavigate: () 
                 }}
                 disabled={add.isPending}
                 aria-label={`Размер: ${product.name}`}
-                className="h-9 min-w-0 flex-1 border border-line bg-white px-2 text-[11px]"
+                className="h-9 min-w-0 flex-1 rounded-full border border-line bg-white px-3 text-[11px]"
               >
                 <option value="">Размер</option>
                 {variants.map((variant) => (
@@ -71,7 +71,7 @@ function OutfitProduct({ item, onNavigate }: { item: OutfitItem; onNavigate: () 
               aria-label={`Добавить ${product.name} в корзину`}
               onClick={() => add.mutate()}
               disabled={(variants.length > 0 && !selected) || add.isPending || add.isSuccess}
-              className="flex min-h-9 items-center justify-center gap-1.5 border border-line px-3 text-[11px] transition hover:border-ink disabled:opacity-40"
+              className="flex min-h-9 items-center justify-center gap-1.5 rounded-full border border-line px-3 text-[11px] transition hover:border-ink disabled:opacity-40"
             >
               {add.isSuccess ? <Check size={13} /> : <Plus size={13} />}
               {add.isPending ? 'Добавляем…' : add.isSuccess ? 'В корзине' : 'В корзину'}
