@@ -3,7 +3,7 @@ import { useQuery } from '@tanstack/react-query'
 import { orderStatusLabels } from '../../../entities/order'
 import { adminApi } from '../../../features/admin'
 import type { AdminOrder, OrderStatus } from '../../../features/admin'
-import { date, money } from '../../../shared/lib/format'
+import { date, money, plural } from '../../../shared/lib/format'
 import { ErrorState, Loading } from '../../../shared/ui/States'
 import { PageHeading, Pagination, SearchField } from './AdminParts'
 
@@ -18,7 +18,8 @@ function OrderRow({ order }: { order: AdminOrder }) {
       <div className="min-w-[190px] flex-1">
         <p className="text-sm font-medium">Заказ № {order.id.slice(0, 8).toUpperCase()}</p>
         <p className="mt-1 text-xs text-muted">
-          {date(order.created_at)} · {order.items.length} позиций
+          {date(order.created_at)} · {order.items.length}{' '}
+          {plural(order.items.length, ['позиция', 'позиции', 'позиций'])}
         </p>
       </div>
       <div className="min-w-[160px] flex-1 text-xs">
