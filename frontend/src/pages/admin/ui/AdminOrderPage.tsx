@@ -6,7 +6,7 @@ import { ArrowLeft } from 'lucide-react'
 import { orderStatusLabels } from '../../../entities/order'
 import { adminApi } from '../../../features/admin'
 import type { AdminOrder, OrderDeliveryInput, OrderStatus } from '../../../features/admin'
-import { date, money } from '../../../shared/lib/format'
+import { date, money, plural } from '../../../shared/lib/format'
 import { Button } from '../../../shared/ui/Button'
 import { Field } from '../../../shared/ui/Field'
 import { ErrorState, Loading } from '../../../shared/ui/States'
@@ -221,7 +221,8 @@ export function AdminOrderPage() {
       <PageHeading title={`Заказ № ${item.id.slice(0, 8).toUpperCase()}`} />
       <p className="break-all text-xs text-muted">{item.id}</p>
       <p className="mt-2 text-sm text-muted">
-        {date(item.created_at)} · {item.items.length} позиций
+        {date(item.created_at)} · {item.items.length}{' '}
+        {plural(item.items.length, ['позиция', 'позиции', 'позиций'])}
       </p>
 
       <div className="mt-8 border-y border-line py-6">

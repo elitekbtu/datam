@@ -1,7 +1,7 @@
 import { Link, useSearchParams } from 'react-router-dom'
 import { useQuery } from '@tanstack/react-query'
 import { orderApi, orderStatusLabels } from '../../../entities/order'
-import { date, money } from '../../../shared/lib/format'
+import { date, money, plural } from '../../../shared/lib/format'
 import { Button } from '../../../shared/ui/Button'
 import { ErrorState, Loading } from '../../../shared/ui/States'
 
@@ -36,7 +36,8 @@ export function OrdersPage() {
                 <div>
                   <p className="text-sm font-medium">Заказ № {order.id.slice(0, 8).toUpperCase()}</p>
                   <p className="mt-2 text-xs text-muted">
-                    {date(order.created_at)} · {order.items.length} позиций
+                    {date(order.created_at)} · {order.items.length}{' '}
+                    {plural(order.items.length, ['позиция', 'позиции', 'позиций'])}
                   </p>
                 </div>
                 <div className="text-right">
