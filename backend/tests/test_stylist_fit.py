@@ -14,7 +14,7 @@ from app.schemas.stylist import OutfitRequest
 from app.services.stylist import dress_code, service, sizes, swap
 from app.services.stylist.catalog import Offer, in_size
 from app.services.stylist.completion import Piece, complete, offer_slot
-from app.services.stylist.replies import Wanted
+from app.services.stylist.replies import Wanted, parse_wanted
 from app.services.stylist.understand import (
     named_groups,
     names_garment,
@@ -177,6 +177,17 @@ class Understanding(unittest.TestCase):
         found = resolve(Wanted("джинсы", "Верхняя одежда"), list(CATEGORIES.values()), sold)
         self.assertEqual(found.slug, "trousers")
 
+    def test_a_sweater_is_knitwear(self):
+        found = resolve(Wanted("свитер", "Верхняя одежда"), list(CATEGORIES.values()), [])
+        self.assertEqual(found.slug, "knitwear")
+
+    def test_a_misspelled_word_is_still_the_shoppers_word(self):
+        reply = (
+            '{"wanted": [{"word": "труфли", "category": "Обувь"},'
+            ' {"word": "пальто", "category": "Верхняя одежда"}]}'
+        )
+        self.assertEqual(parse_wanted(reply, "Нужны туфли"), [Wanted("туфли", "Обувь")])
+
     def test_only_garments_count_as_wanted(self):
         for phrase in ("образ", "строгий", "строгий образ", "тёплая одежда", "образ на свидание"):
             self.assertFalse(names_garment(phrase), phrase)
@@ -259,6 +270,17 @@ class Conversation(unittest.IsolatedAsyncioTestCase):
             offers, replies, [self.trousers_i_own()], prompt="Образ вокруг моих брюк"
         )
         self.assertEqual([item.product.name for item in result.items], ["shirts", "boots"])
+
+    async def test_a_named_garment_the_model_skipped_is_added(self):
+        offers = [offer("knitwear", 700), offer("knitwear", 500), offer("trousers", 400)]
+        replies = [
+            '{"wanted": [{"word": "свитер", "category": "Верхняя одежда"},'
+            ' {"word": "брюки", "category": "Брюки"}]}',
+            '{"title": "Образ", "items": ["P1"]}',
+        ]
+        result, _ = await self.ask(offers, replies, prompt="Свитер и брюки")
+        self.assertEqual([item.product.name for item in result.items], ["knitwear", "trousers"])
+        self.assertEqual(result.total, Decimal(900))
 
     async def swap(self, offers, prompt):
         history = [

@@ -12,7 +12,7 @@ from app.schemas.stylist import OutfitItem, OutfitRead, OutfitRequest, OwnedPiec
 from app.services.errors import ServiceUnavailable
 from app.services.stylist import dress_code, sizes, swap
 from app.services.stylist.catalog import active_categories, descendants, in_size, sellable
-from app.services.stylist.completion import Piece, complete, offer_slot, slot_of
+from app.services.stylist.completion import Piece, add_named, complete, offer_slot, slot_of
 from app.services.stylist.outfit import choose
 from app.services.stylist.prompts import FORMALITY_LABELS
 from app.services.stylist.understand import budget_notes, group_of, named_groups, understand
@@ -193,6 +193,8 @@ async def _suggest(
     if not groups:
         pieces, gaps = complete(pieces, suitable, covered, payload.budget, formal)
         notes += gaps
+    elif change is None:
+        pieces = add_named(pieces, groups, suitable, payload.budget)
     unchanged = outfit.complete and [piece.offer for piece in pieces] == model_picks
     return outfit_read(
         outfit.suggestion.title or "Ваш образ",

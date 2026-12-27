@@ -7,6 +7,7 @@ from typing import NamedTuple
 
 from app.services.stylist.catalog import Offer
 from app.services.stylist.prompts import tenge
+from app.services.stylist.understand import Group
 from utils.enums import Audience, Formality
 
 SLOTS = {
@@ -88,6 +89,31 @@ def make_room(
     return pieces, room
 
 
+def same_audience(pieces: list[Piece], offers: Iterable[Offer]) -> list[Offer]:
+    audiences = {piece.offer.product.audience for piece in pieces} - {Audience.UNISEX}
+    if len(audiences) != 1:
+        return list(offers)
+    return [o for o in offers if o.product.audience in (*audiences, Audience.UNISEX)]
+
+
+def add_named(
+    pieces: list[Piece], groups: list[Group], offers: Iterable[Offer], budget: Decimal
+) -> list[Piece]:
+    """The model sometimes skips a garment the shopper asked for by name."""
+    kept, offers = list(pieces), same_audience(pieces, offers)
+    left = budget - sum((piece.offer.price for piece in kept), Decimal(0))
+    for group in groups:
+        options = [o for o in offers if o.product.category_id in group.category_ids]
+        if not options or any(p.offer.product.category_id in group.category_ids for p in kept):
+            continue
+        cheapest = min(options, key=lambda offer: offer.price)
+        kept, left = make_room(kept, offers, cheapest.price, left)
+        if cheapest.price <= left:
+            kept.append(Piece(cheapest, None))
+            left -= cheapest.price
+    return kept
+
+
 def complete(
     pieces: list[Piece],
     offers: Iterable[Offer],
@@ -96,14 +122,11 @@ def complete(
     formal: bool,
 ) -> tuple[list[Piece], list[str]]:
     """Fill the missing core pieces first, then keep the model's extras that still fit."""
-    offers = list(offers)
+    offers = same_audience(pieces, offers)
     kept, extras = split(pieces)
 
     levels = [LEVEL.get(piece.offer.product.formality, 1) for piece in pieces]
     target = LEVEL[Formality.FORMAL] if formal else min(levels, default=1)
-    audiences = {piece.offer.product.audience for piece in pieces} - {Audience.UNISEX}
-    if len(audiences) == 1:
-        offers = [o for o in offers if o.product.audience in (*audiences, Audience.UNISEX)]
 
     available = {offer_slot(offer) for offer in offers}
     have = owned | {offer_slot(piece.offer) for piece in kept}

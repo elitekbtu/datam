@@ -28,6 +28,8 @@ NOT_GARMENTS = (
     "ужин",
     "свидан",
 )
+# The model files these under outerwear.
+KNITWEAR = ("свитер", "джемпер", "кардиган", "водолазк", "пуловер", "кофт")
 ADJECTIVE_ENDINGS = ("ый", "ий", "ой", "ая", "яя", "ое", "ее", "ые", "ие")
 
 
@@ -59,7 +61,7 @@ def resolve(want: Wanted, categories: list[Category], offers: list[Offer]) -> Ca
     exact = [p for p in sold if word in p.name.casefold().split()]
     if found := [*named, *(p.category for p in [*exact, *sold])]:
         return found[0]
-    guess = stem(want.category)
+    guess = "трикотаж" if word.startswith(KNITWEAR) else stem(want.category)
     return next((c for c in categories if guess in c.name.casefold()), None)
 
 
