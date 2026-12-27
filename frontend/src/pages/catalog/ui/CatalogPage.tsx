@@ -6,6 +6,7 @@ import type { Category } from '../../../entities/product'
 import { CatalogFilters } from '../../../features/catalog-filters'
 import { ProductGrid } from '../../../widgets/product-grid'
 import { withFilter } from '../../../shared/lib/searchParams'
+import { plural } from '../../../shared/lib/format'
 import { EmptyState, ErrorState, Loading } from '../../../shared/ui/States'
 
 const PAGE_SIZE = 12
@@ -151,7 +152,7 @@ export function CatalogPage() {
         <div className="min-w-0">
           <div className="mb-5 flex items-center justify-between gap-3">
             <p className="text-xs text-muted">
-              {isPending ? 'Ищем товары...' : `${data?.total ?? 0} товаров`}
+              {isPending ? 'Ищем товары...' : `${data?.total ?? 0} ${plural(data?.total ?? 0, ['товар', 'товара', 'товаров'])}`}
             </p>
             <div className="flex items-center gap-3">
               <details className="relative lg:hidden">
