@@ -103,8 +103,8 @@ def add_named(
     kept, offers = list(pieces), same_audience(pieces, offers)
     left = budget - sum((piece.offer.price for piece in kept), Decimal(0))
     for group in groups:
-        options = [o for o in offers if o.product.category_id in group.category_ids]
-        if not options or any(p.offer.product.category_id in group.category_ids for p in kept):
+        options = [o for o in offers if group.covers(o)]
+        if not options or any(group.covers(p.offer) for p in kept):
             continue
         cheapest = min(options, key=lambda offer: offer.price)
         kept, left = make_room(kept, offers, cheapest.price, left)

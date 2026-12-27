@@ -37,10 +37,18 @@ class Group(NamedTuple):
     word: str
     root: uuid.UUID
     category_ids: frozenset[uuid.UUID]
+    # "Пальто" names particular products, not the whole outerwear category.
+    product_ids: frozenset[uuid.UUID] = frozenset()
+
+    def covers(self, offer: Offer) -> bool:
+        product = offer.product
+        return product.category_id in self.category_ids and (
+            not self.product_ids or product.id in self.product_ids
+        )
 
 
 def group_of(offer: Offer, groups: list[Group]) -> Group | None:
-    return next((g for g in groups if offer.product.category_id in g.category_ids), None)
+    return next((g for g in groups if g.covers(offer)), None)
 
 
 def names_garment(phrase: str) -> bool:
@@ -65,6 +73,13 @@ def resolve(want: Wanted, categories: list[Category], offers: list[Offer]) -> Ca
     return next((c for c in categories if guess in c.name.casefold()), None)
 
 
+def named_products(want: Wanted, category: Category, offers: list[Offer]) -> frozenset[uuid.UUID]:
+    if stem(want.word) in category.name.casefold():
+        return frozenset()
+    word = want.word.strip().casefold()
+    return frozenset(o.product.id for o in offers if word in o.product.name.casefold().split())
+
+
 def named_groups(text: str, categories: list[Category]) -> list[Group]:
     """Categories the shopper names outright, found without the model."""
     groups: list[Group] = []
@@ -87,7 +102,10 @@ async def understand(request: str, categories: list[Category], offers: list[Offe
             continue
         category = resolve(want, categories, offers)
         if category is not None and all(g.root != category.id for g in groups):
-            groups.append(Group(want.word, category.id, descendants(category.id, categories)))
+            ids = descendants(category.id, categories)
+            groups.append(
+                Group(want.word, category.id, ids, named_products(want, category, offers))
+            )
     return groups
 
 
@@ -98,7 +116,7 @@ def budget_notes(groups: list[Group], offers: list[Offer], budget: Decimal) -> l
     all_fit = True
     for group in groups:
         label = group.word.capitalize()
-        options = [o for o in offers if o.product.category_id in group.category_ids]
+        options = [o for o in offers if group.covers(o)]
         if not options:
             notes.append(f"{label}: сейчас нет в наличии.")
             all_fit = False

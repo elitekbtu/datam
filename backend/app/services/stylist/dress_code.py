@@ -37,7 +37,7 @@ def ruled_out(groups: list[Group], offers: list[Offer]) -> list[str]:
 
     notes = []
     for group in groups:
-        options = [o for o in offers if o.product.category_id in group.category_ids]
+        options = [o for o in offers if group.covers(o)]
         if options and not any(allowed(o.product, formal=True) for o in options):
             notes.append(
                 f"{group.word.capitalize()}: в наличии только повседневные модели, "

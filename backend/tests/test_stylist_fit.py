@@ -282,6 +282,18 @@ class Conversation(unittest.IsolatedAsyncioTestCase):
         self.assertEqual([item.product.name for item in result.items], ["knitwear", "trousers"])
         self.assertEqual(result.total, Decimal(900))
 
+    async def test_a_coat_is_not_replaced_by_a_jacket(self):
+        offers = [
+            offer("outerwear", 100, name="Джинсовая куртка"),
+            offer("outerwear", 400, name="Пальто из шерсти"),
+        ]
+        replies = [
+            '{"wanted": [{"word": "пальто", "category": "Верхняя одежда"}]}',
+            '{"title": "Образ", "items": ["P1"]}',
+        ]
+        result, _ = await self.ask(offers, replies, prompt="Нужно пальто")
+        self.assertEqual([item.product.name for item in result.items], ["Пальто из шерсти"])
+
     async def swap(self, offers, prompt):
         history = [
             {"role": "user", "content": "Образ на свадьбу"},
