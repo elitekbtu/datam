@@ -1,13 +1,27 @@
 import { useEffect, useRef, useState } from 'react'
 import type { FormEvent } from 'react'
+import { useQuery } from '@tanstack/react-query'
 import { ArrowUp, Plus, SlidersHorizontal, Square } from 'lucide-react'
-import { stylistApi } from '../../../features/stylist'
-import type { Outfit, OutfitAudience, OutfitRequest } from '../../../features/stylist'
+import { wardrobeApi } from '../../../entities/wardrobe'
+import { clothingSizes, stylistApi } from '../../../features/stylist'
+import type {
+  ClothingSize,
+  DressCode,
+  Outfit,
+  OutfitAudience,
+  OutfitRequest,
+} from '../../../features/stylist'
 import { ApiError } from '../../../shared/api/client'
 import { money } from '../../../shared/lib/format'
 import { StylistOutfit } from './StylistOutfit'
 
 type Message = { id: number; role: 'user'; text: string } | { id: number; role: 'assistant'; outfit: Outfit }
+const MAX_OWNED = 5
+const dressCodes: Record<DressCode, string> = {
+  formal: 'Строгий',
+  smart_casual: 'Smart casual',
+  casual: 'Повседневный',
+}
 const starters = ['Образ для офиса', 'На свидание', 'Выходные в городе']
 
 function history(messages: Message[]): OutfitRequest['history'] {
@@ -37,6 +51,17 @@ export function StylistChat({ open, onNavigate }: { open: boolean; onNavigate: (
   const [draft, setDraft] = useState('')
   const [budget, setBudget] = useState('150000')
   const [audience, setAudience] = useState<OutfitAudience | ''>('')
+  const [size, setSize] = useState<ClothingSize | ''>('')
+  const [shoeSize, setShoeSize] = useState('')
+  const [dressCode, setDressCode] = useState<DressCode | ''>('')
+  const [picked, setPicked] = useState<string[]>([])
+  const wardrobe = useQuery({
+    queryKey: ['wardrobe', 'stylist'],
+    queryFn: () => wardrobeApi.list(new URLSearchParams({ limit: '50' })),
+    enabled: open,
+  })
+  const wardrobeItems = wardrobe.data?.items ?? []
+  const owned = picked.filter((id) => wardrobeItems.some((item) => item.id === id))
   const [pending, setPending] = useState(false)
   const [error, setError] = useState('')
   const [retry, setRetry] = useState<OutfitRequest | null>(null)
@@ -88,6 +113,10 @@ export function StylistChat({ open, onNavigate }: { open: boolean; onNavigate: (
       budget: Number(budget),
       audience: audience || null,
       history: history(messages),
+      size: size || null,
+      shoe_size: Number(shoeSize) || null,
+      dress_code: dressCode || null,
+      wardrobe_item_ids: owned,
     }
     const id = ++sequence.current
     setMessages((current) => [...current, { id, role: 'user', text: prompt }])
@@ -215,6 +244,10 @@ export function StylistChat({ open, onNavigate }: { open: boolean; onNavigate: (
             <span>
               До {money(Number(budget) || 0)} ·{' '}
               {audience === 'women' ? 'Женское' : audience === 'men' ? 'Мужское' : 'Для всех'}
+              {dressCode && ` · ${dressCodes[dressCode]}`}
+              {size && ` · ${size}`}
+              {shoeSize && ` · обувь ${shoeSize}`}
+              {owned.length > 0 && ` · своих вещей: ${owned.length}`}
             </span>
           </summary>
           <div className="mt-3 grid grid-cols-2 gap-3">
@@ -245,7 +278,71 @@ export function StylistChat({ open, onNavigate }: { open: boolean; onNavigate: (
                 <option value="men">Мужское</option>
               </select>
             </label>
+            <label className="col-span-2">
+              <span className="mb-1.5 block text-muted">Дресс-код</span>
+              <select
+                value={dressCode}
+                onChange={(event) => setDressCode(event.target.value as DressCode | '')}
+                className="h-10 w-full rounded-xl border border-line bg-white px-3"
+              >
+                <option value="">По тексту запроса</option>
+                {Object.entries(dressCodes).map(([value, label]) => (
+                  <option key={value} value={value}>
+                    {label}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <label>
+              <span className="mb-1.5 block text-muted">Размер одежды</span>
+              <select
+                value={size}
+                onChange={(event) => setSize(event.target.value as ClothingSize | '')}
+                className="h-10 w-full rounded-xl border border-line bg-white px-3"
+              >
+                <option value="">Любой</option>
+                {clothingSizes.map((value) => (
+                  <option key={value}>{value}</option>
+                ))}
+              </select>
+            </label>
+            <label>
+              <span className="mb-1.5 block text-muted">Размер обуви</span>
+              <input
+                type="number"
+                min="30"
+                max="50"
+                placeholder="Любой"
+                value={shoeSize}
+                onChange={(event) => setShoeSize(event.target.value)}
+                className="h-10 w-full rounded-xl border border-line px-3 outline-none focus:border-ink"
+              />
+            </label>
           </div>
+          {wardrobeItems.length > 0 && (
+            <fieldset className="mt-3">
+              <legend className="mb-1.5 text-muted">Собрать вокруг моих вещей</legend>
+              <div className="flex max-h-24 flex-wrap gap-2 overflow-y-auto">
+                {wardrobeItems.map((item) => {
+                  const active = owned.includes(item.id)
+                  return (
+                    <button
+                      key={item.id}
+                      type="button"
+                      aria-pressed={active}
+                      disabled={!active && owned.length >= MAX_OWNED}
+                      onClick={() =>
+                        setPicked(active ? owned.filter((id) => id !== item.id) : [...owned, item.id])
+                      }
+                      className={`rounded-full border px-3 py-2 transition disabled:opacity-40 ${active ? 'border-ink bg-ink text-white' : 'border-line hover:border-ink'}`}
+                    >
+                      {item.name}
+                    </button>
+                  )
+                })}
+              </div>
+            </fieldset>
+          )}
         </details>
         <div className="flex items-end gap-2 rounded-2xl border border-line p-3 transition focus-within:border-ink">
           <textarea
