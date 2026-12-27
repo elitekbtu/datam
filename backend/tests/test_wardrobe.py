@@ -127,6 +127,12 @@ class WardrobeFlow(unittest.IsolatedAsyncioTestCase):
                 (await stranger.delete(item_url, headers=stranger_headers)).status_code, 404
             )
             self.assertEqual((await stranger.get("/api/wardrobe")).json()["total"], 0)
+            borrowed = await stranger.post(
+                "/api/stylist/outfit",
+                headers=stranger_headers,
+                json={"prompt": "Образ", "budget": 1000, "wardrobe_item_ids": [shirt["id"]]},
+            )
+            self.assertEqual(borrowed.status_code, 404)
 
             updated = await owner.patch(
                 item_url, headers=headers, json={"color": None, "note": "Под пиджак"}

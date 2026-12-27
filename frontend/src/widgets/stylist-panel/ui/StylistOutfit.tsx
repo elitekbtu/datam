@@ -1,20 +1,35 @@
 import { useState } from 'react'
 import { useMutation, useQueryClient } from '@tanstack/react-query'
-import { Check, Plus } from 'lucide-react'
+import { Check, Plus, Shirt } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { cartApi } from '../../../entities/cart'
 import type { Outfit, OutfitItem } from '../../../features/stylist'
 import { money } from '../../../shared/lib/format'
 
-function OutfitProduct({ item, onNavigate }: { item: OutfitItem; onNavigate: () => void }) {
+function priceOf(item: OutfitItem, variantId: string) {
+  const { variants, price } = item.product
+  if (!variants.length) return price
+  return variants.find((variant) => variant.id === variantId)?.price ?? item.price
+}
+
+function OutfitProduct({
+  item,
+  size,
+  setSize,
+  onNavigate,
+}: {
+  item: OutfitItem
+  size: string
+  setSize: (variantId: string) => void
+  onNavigate: () => void
+}) {
   const { product } = item
-  const [size, setSize] = useState('')
   const client = useQueryClient()
   const variants = product.variants
     .filter((variant) => variant.is_active && variant.stock > 0)
     .sort((a, b) => a.position - b.position)
   const selected = variants.find((variant) => variant.id === size)
-  const price = selected?.price ?? (variants.length ? item.price : product.price)
+  const price = priceOf(item, size)
   const image = product.images.find((image) => image.is_primary) ?? product.images[0]
   const add = useMutation({
     mutationFn: () => cartApi.add(product.id, size || null),
@@ -94,6 +109,15 @@ function OutfitProduct({ item, onNavigate }: { item: OutfitItem; onNavigate: () 
 }
 
 export function StylistOutfit({ outfit, onNavigate }: { outfit: Outfit; onNavigate: () => void }) {
+  const [sizes, setSizes] = useState<Record<string, string>>(() =>
+    Object.fromEntries(
+      outfit.items.map((item) => [item.product.id, (item.size_matched && item.variant_id) || '']),
+    ),
+  )
+  const total = outfit.items.reduce(
+    (sum, item) => sum + Number(priceOf(item, sizes[item.product.id])),
+    0,
+  )
   return (
     <article aria-label="Ответ стилиста">
       <p className="mb-3 text-[10px] uppercase tracking-[.18em] text-muted">DATAM · стилист</p>
@@ -101,9 +125,36 @@ export function StylistOutfit({ outfit, onNavigate }: { outfit: Outfit; onNaviga
       {outfit.summary && (
         <p className="mt-3 whitespace-pre-wrap text-sm leading-6 text-muted">{outfit.summary}</p>
       )}
+      {outfit.owned.length > 0 && (
+        <ul aria-label="Ваши вещи в образе" className="mt-4 space-y-2">
+          {outfit.owned.map((piece) => (
+            <li key={piece.id} className="flex items-center gap-3 rounded-xl bg-mist p-2 pr-3 text-xs">
+              <span className="flex h-12 w-10 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-white">
+                {piece.image_url ? (
+                  <img src={piece.image_url} alt="" className="h-full w-full object-cover" />
+                ) : (
+                  <Shirt size={16} className="text-muted" />
+                )}
+              </span>
+              <span className="min-w-0 flex-1 truncate">{piece.name}</span>
+              <span className="shrink-0 rounded-full bg-ink px-2.5 py-1 text-[10px] text-white">
+                Уже есть у вас
+              </span>
+            </li>
+          ))}
+        </ul>
+      )}
       <div className="mt-2">
         {outfit.items.map((item) => (
-          <OutfitProduct key={item.product.id} item={item} onNavigate={onNavigate} />
+          <OutfitProduct
+            key={item.product.id}
+            item={item}
+            size={sizes[item.product.id]}
+            setSize={(variantId) =>
+              setSizes((current) => ({ ...current, [item.product.id]: variantId }))
+            }
+            onNavigate={onNavigate}
+          />
         ))}
       </div>
       {outfit.notes.length > 0 && (
@@ -113,9 +164,18 @@ export function StylistOutfit({ outfit, onNavigate }: { outfit: Outfit; onNaviga
           ))}
         </ul>
       )}
+      {total > Number(outfit.budget) && (
+        <p role="alert" className="mt-4 text-xs leading-5 text-red-700">
+          С выбранными размерами образ дороже бюджета на{' '}
+          {money(total - Number(outfit.budget), outfit.currency)}.
+        </p>
+      )}
       {outfit.items.length > 0 ? (
         <div className="mt-4 flex items-center justify-between text-xs">
-          <span className="text-muted">Подборка от {money(outfit.total, outfit.currency)}</span>
+          <span className="text-muted">
+            {outfit.owned.length > 0 ? 'Докупить от' : 'Подборка от'}{' '}
+            {money(total, outfit.currency)} из {money(outfit.budget, outfit.currency)}
+          </span>
           <Link to="/cart" onClick={onNavigate} className="underline underline-offset-4">
             Корзина
           </Link>

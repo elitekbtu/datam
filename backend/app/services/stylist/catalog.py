@@ -7,6 +7,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.models.catalog import Category, Product, ProductVariant
 from app.services.commerce.common import price_for
+from app.services.stylist.sizes import Sizes, fits, size_of
 from utils.enums import Audience, Currency
 
 
@@ -14,15 +15,32 @@ class Offer(NamedTuple):
     product: Product
     variant: ProductVariant | None
     price: Decimal
+    size_matched: bool = False
 
 
-def suggested_variant(product: Product) -> ProductVariant | None:
+def suggested_variant(product: Product, size: str | None = None) -> ProductVariant | None:
 
     return min(
-        (v for v in product.variants if v.is_active and v.stock > 0),
+        (
+            v
+            for v in product.variants
+            if v.is_active and v.stock > 0 and (size is None or size_of(v) == size)
+        ),
         key=lambda variant: price_for(product, variant),
         default=None,
     )
+
+
+def in_size(offers: list[Offer], sizes: Sizes, shoes: frozenset[uuid.UUID]) -> list[Offer]:
+    """Drop what is sold out in the requested size and suggest that size for the rest."""
+    kept = []
+    for offer in offers:
+        size = sizes.shoes if offer.product.category_id in shoes else sizes.clothing
+        if size is None or not fits(offer.product, size):
+            kept.append(offer)
+        elif variant := suggested_variant(offer.product, size):
+            kept.append(Offer(offer.product, variant, price_for(offer.product, variant), True))
+    return kept
 
 
 async def sellable(db: AsyncSession, audience: Audience | None) -> list[Offer]:

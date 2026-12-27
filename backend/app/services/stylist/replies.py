@@ -3,6 +3,7 @@ import re
 import uuid
 from dataclasses import dataclass, field
 from decimal import Decimal
+from difflib import get_close_matches
 from itertools import combinations
 
 CODE = re.compile(r"\bP(\d+)\b")
@@ -74,8 +75,15 @@ def parse_wanted(reply: str, request: str) -> list[Wanted]:
         if not isinstance(item, dict):
             continue
         word, category = _text(item.get("word")), _text(item.get("category"))
-        if word and category and len(word) >= 3 and stem(word) in text:
-            wanted.append(Wanted(word, category))
+        if not word or not category or len(word) < 3:
+            continue
+        if stem(word) not in text:
+            # The model sometimes misspells the shopper's word: "труфли".
+            close = get_close_matches(word.casefold(), re.findall(r"\w{4,}", text), 1, 0.8)
+            if not close:
+                continue
+            word = close[0]
+        wanted.append(Wanted(word, category))
     return wanted
 
 

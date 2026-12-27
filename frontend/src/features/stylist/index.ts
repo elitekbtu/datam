@@ -1,2 +1,10 @@
 export { stylistApi } from './api/stylistApi'
-export type { Outfit, OutfitAudience, OutfitItem, OutfitRequest } from './model/types'
+export { clothingSizes } from './model/types'
+export type {
+  ClothingSize,
+  DressCode,
+  Outfit,
+  OutfitAudience,
+  OutfitItem,
+  OutfitRequest,
+} from './model/types'

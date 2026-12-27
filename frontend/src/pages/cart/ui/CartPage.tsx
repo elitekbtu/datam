@@ -4,7 +4,7 @@ import { ArrowLeft, ArrowRight, Minus, Plus, X } from 'lucide-react'
 import { cartApi } from '../../../entities/cart'
 import type { CartItem } from '../../../entities/cart'
 import { userApi } from '../../../entities/user'
-import { money } from '../../../shared/lib/format'
+import { money, plural } from '../../../shared/lib/format'
 import { EmptyState, ErrorState, Loading } from '../../../shared/ui/States'
 
 function CartRow({ item }: { item: CartItem }) {
@@ -103,7 +103,7 @@ export function CartPage() {
       ) : (
         <>
           <p className="mt-3 text-sm text-muted">
-            {data.count} товаров на сумму {money(data.total)}
+            {data.count} {plural(data.count, ['товар', 'товара', 'товаров'])} на сумму {money(data.total)}
           </p>
           <div className="mt-9 grid gap-10 lg:grid-cols-[minmax(0,1fr)_340px]">
             <div>
