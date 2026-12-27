@@ -146,6 +146,11 @@ class Complete(unittest.TestCase):
         pieces, _ = self.run_for([self.dress, sweater], offers, 200)
         self.assertEqual(slots(pieces), ["dress", "shoes", "top"])
 
+    def test_a_dress_is_not_worn_with_trousers(self):
+        offers = [self.dress, self.jeans, self.boots]
+        pieces, _ = self.run_for([self.dress, self.jeans], offers, 300)
+        self.assertEqual(slots(pieces), ["dress", "shoes"])
+
     def test_keeps_the_picks_when_trading_down_does_not_help(self):
         pricey = offer("trousers", 90)
         offers = [self.shirt, pricey, self.trousers, self.boots]

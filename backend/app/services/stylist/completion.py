@@ -23,6 +23,7 @@ SLOTS = {
     "bags": "bag",
 }
 CORE = {"dress", "top", "bottom", "shoes"}
+LAYERS = {"top", "blazer", "outerwear", "bag"}
 NAMES = {"dress": "Платье", "top": "Верх", "bottom": "Низ", "shoes": "Обувь"}
 REASONS = {
     "dress": "Основа образа",
@@ -121,7 +122,7 @@ def complete(
     budget: Decimal,
     formal: bool,
 ) -> tuple[list[Piece], list[str]]:
-    """Fill the missing core pieces first, then keep the model's extras that still fit."""
+    """Fill the missing core pieces first, then keep the layers and bags that still fit."""
     offers = same_audience(pieces, offers)
     kept, extras = split(pieces)
 
@@ -154,7 +155,9 @@ def complete(
             notes.append(f"{NAMES[slot]}: от {tenge(cheapest)}, в остаток бюджета не помещается.")
     worn = {piece.offer.product.id for piece in kept}
     for piece in extras:
-        if piece.offer.price <= left and piece.offer.product.id not in worn:
+        if offer_slot(piece.offer) not in LAYERS or piece.offer.product.id in worn:
+            continue
+        if piece.offer.price <= left:
             kept.append(piece)
             left -= piece.offer.price
     return kept, notes
