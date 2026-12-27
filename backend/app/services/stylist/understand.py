@@ -53,8 +53,11 @@ def resolve(want: Wanted, categories: list[Category], offers: list[Offer]) -> Ca
     # The shopper's own word beats the category the model guessed for it.
     needle = stem(want.word)
     named = [c for c in categories if needle in c.name.casefold()]
-    sold = [o.product.category for o in offers if needle in o.product.name.casefold()]
-    if found := [*named, *sold]:
+    sold = [o.product for o in offers if needle in o.product.name.casefold()]
+    # "джинсы" means the jeans, although "Джинсовая куртка" shares the stem.
+    word = want.word.strip().casefold()
+    exact = [p for p in sold if word in p.name.casefold().split()]
+    if found := [*named, *(p.category for p in [*exact, *sold])]:
         return found[0]
     guess = stem(want.category)
     return next((c for c in categories if guess in c.name.casefold()), None)

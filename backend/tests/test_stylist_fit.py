@@ -169,6 +169,14 @@ class Understanding(unittest.TestCase):
         found = resolve(Wanted("туфли", "Ботинки"), list(CATEGORIES.values()), [])
         self.assertEqual(found.slug, "boots")
 
+    def test_jeans_are_not_a_denim_jacket(self):
+        sold = [
+            offer("outerwear", 45900, name="Джинсовая куртка"),
+            offer("trousers", 36900, name="Прямые джинсы"),
+        ]
+        found = resolve(Wanted("джинсы", "Верхняя одежда"), list(CATEGORIES.values()), sold)
+        self.assertEqual(found.slug, "trousers")
+
     def test_only_garments_count_as_wanted(self):
         for phrase in ("образ", "строгий", "строгий образ", "тёплая одежда", "образ на свидание"):
             self.assertFalse(names_garment(phrase), phrase)
