@@ -1,3 +1,4 @@
+import re
 import uuid
 from decimal import Decimal
 from typing import NamedTuple
@@ -7,6 +8,27 @@ from app.services.stylist import ollama
 from app.services.stylist.catalog import Offer, descendants
 from app.services.stylist.prompts import UNDERSTAND_PROMPT, tenge, understand_request
 from app.services.stylist.replies import Wanted, parse_wanted, stem
+
+# The model sometimes returns these, or bare adjectives, as if they were garments.
+NOT_GARMENTS = (
+    "образ",
+    "лук",
+    "наряд",
+    "комплект",
+    "стил",
+    "вещ",
+    "одежд",
+    "размер",
+    "бюджет",
+    "дресс",
+    "собеседован",
+    "интервью",
+    "встреч",
+    "свадьб",
+    "ужин",
+    "свидан",
+)
+ADJECTIVE_ENDINGS = ("ый", "ий", "ой", "ая", "яя", "ое", "ее", "ые", "ие")
 
 
 class Group(NamedTuple):
@@ -19,20 +41,33 @@ def group_of(offer: Offer, groups: list[Group]) -> Group | None:
     return next((g for g in groups if offer.product.category_id in g.category_ids), None)
 
 
+def names_garment(phrase: str) -> bool:
+    words = [word for word in phrase.casefold().split() if len(word) > 2]
+    return any(
+        not word.startswith(NOT_GARMENTS) and not word.endswith(ADJECTIVE_ENDINGS) for word in words
+    )
+
+
 def resolve(want: Wanted, categories: list[Category], offers: list[Offer]) -> Category | None:
 
-    by_name = {category.name.casefold(): category for category in categories}
-    if found := by_name.get(want.category.casefold()):
-        return found
-    for term in (want.category, want.word):
-        needle = stem(term)
-        if found := next((c for c in categories if needle in c.name.casefold()), None):
-            return found
+    # The shopper's own word beats the category the model guessed for it.
     needle = stem(want.word)
-    return next(
-        (offer.product.category for offer in offers if needle in offer.product.name.casefold()),
-        None,
-    )
+    named = [c for c in categories if needle in c.name.casefold()]
+    sold = [o.product.category for o in offers if needle in o.product.name.casefold()]
+    if found := [*named, *sold]:
+        return found[0]
+    guess = stem(want.category)
+    return next((c for c in categories if guess in c.name.casefold()), None)
+
+
+def named_groups(text: str, categories: list[Category]) -> list[Group]:
+    """Categories the shopper names outright, found without the model."""
+    groups: list[Group] = []
+    for word in re.findall(r"[^\W\d_]{4,}", text.casefold()):
+        category = next((c for c in categories if c.name.casefold().startswith(stem(word))), None)
+        if category is not None and all(g.root != category.id for g in groups):
+            groups.append(Group(word, category.id, descendants(category.id, categories)))
+    return groups
 
 
 async def understand(request: str, categories: list[Category], offers: list[Offer]) -> list[Group]:
@@ -43,6 +78,8 @@ async def understand(request: str, categories: list[Category], offers: list[Offe
     )
     groups: list[Group] = []
     for want in parse_wanted(reply, request):
+        if not names_garment(want.word):
+            continue
         category = resolve(want, categories, offers)
         if category is not None and all(g.root != category.id for g in groups):
             groups.append(Group(want.word, category.id, descendants(category.id, categories)))
