@@ -78,7 +78,9 @@ services:
 
   # The "server" profile is enabled by the .env that deploy.sh generates.
   ollama:
-    image: ollama/ollama:latest
+    build:
+      context: .
+      dockerfile: dockerfiles/ollama.Dockerfile
     profiles: [server]
     environment:
       OLLAMA_MODEL: ${OLLAMA_MODEL:-qwen3.5:2b}
