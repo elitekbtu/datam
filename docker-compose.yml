@@ -24,7 +24,7 @@ services:
       MEDIA_ROOT: /data/media
       COOKIE_SECURE: ${COOKIE_SECURE:-false}
       CORS_ORIGINS: ""
-      # Ollama runs on the host machine, outside Compose.
+      # Locally Ollama runs on the host machine; on a server .env points to the ollama service.
       OLLAMA_URL: ${OLLAMA_URL:-http://host.docker.internal:11434}
     extra_hosts:
       - "host.docker.internal:host-gateway"
@@ -66,15 +66,45 @@ services:
       context: .
       dockerfile: dockerfiles/frontend.Dockerfile
     ports:
-      - "127.0.0.1:80:80"
+      - "127.0.0.1:${HTTP_PORT:-80}:80"
     depends_on:
       backend:
         condition: service_healthy
+        # nginx resolves the backend address once, at startup.
+        restart: true
       pgadmin:
         condition: service_started
+    restart: unless-stopped
+
+  # The "server" profile is enabled by the .env that deploy.sh generates.
+  ollama:
+    image: ollama/ollama:latest
+    profiles: [server]
+    environment:
+      OLLAMA_MODEL: ${OLLAMA_MODEL:-qwen3.5:2b}
+    volumes:
+      - ollama-data:/root/.ollama
+    restart: unless-stopped
+
+  caddy:
+    image: caddy:2-alpine
+    profiles: [server]
+    environment:
+      DOMAIN: ${DOMAIN:-localhost}
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - ./caddy:/etc/caddy:ro
+      - caddy-data:/data
+    depends_on:
+      - frontend
     restart: unless-stopped
 
 volumes:
   backend-data:
   postgres-data:
   pgadmin-data:
+  ollama-data:
+  caddy-data:

@@ -6,7 +6,7 @@ PRUNE := \( -name .git -o -name node_modules -o -name .venv \) -prune -o
 
 help:
 	@echo "make build    build both images"
-	@echo "make up       build and start the stack (http://localhost)"
+	@echo "make up       build and start the stack (http://localhost); on a server without .env, deploy to production"
 	@echo "make down     stop the stack, keep the database volume"
 	@echo "make reset    stop the stack and drop the database volume"
 	@echo "make restart  restart running services"
@@ -24,8 +24,13 @@ help:
 build:
 	$(COMPOSE) build
 
+# A development .env has no DOMAIN; the one deploy.sh writes on a server has it and is readable by root only.
 up:
-	$(COMPOSE) up -d --build
+	@if [ -z "$(DOMAIN)" ] && [ -r .env ] && ! grep -q '^DOMAIN=' .env; then \
+		$(COMPOSE) up -d --build; \
+	else \
+		./deploy.sh $(DOMAIN); \
+	fi
 
 down:
 	$(COMPOSE) down

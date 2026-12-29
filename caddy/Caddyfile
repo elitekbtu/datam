@@ -1,0 +1,6 @@
+# DOMAIN comes from .env; Caddy gets and renews the certificate itself.
+{$DOMAIN} {
+	# pgAdmin is reachable only through an SSH tunnel.
+	respond /pgadmin* 404
+	reverse_proxy frontend:80
+}
